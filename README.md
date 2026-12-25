@@ -39,7 +39,8 @@ The goal of this project was to get hands-on Kubernetes experience from a blue-t
 - **Fluent Bit** — log shipper that forwards both the audit log and Falco alerts to Splunk.
 - **Splunk Enterprise** — receives the logs via HTTP Event Collector (HEC) into index `k8s`, split into two sourcetypes: `k8s:audit` and `k8s:container`.
 
-<!-- SCREENSHOT 1 -->
+<img width="1352" height="73" alt="Screenshot 2026-12-25 at 1 48 21 PM" src="https://github.com/user-attachments/assets/4ef435c7-4c7e-44f7-9a54-2403d6366900" /><img width="790" height="362" alt="Screenshot 2026-12-25 at 1 49 13 PM" src="https://github.com/user-attachments/assets/32b537e1-bbf5-4f02-a2e4-10316a8ad113" />
+
 
 ---
 
@@ -59,22 +60,25 @@ When both fire for the same event, you have high-confidence detection with far f
 ### Kubernetes audit policy
 The cluster is configured with an audit policy so the API server logs requests. Exec into a pod (`pods/exec`) is captured at the `RequestResponse` level.
 
-<!-- SCREENSHOT 2 -->
+<img width="881" height="367" alt="Screenshot 2026-12-25 at 1 50 56 PM" src="https://github.com/user-attachments/assets/361eb8d6-84b8-46a6-af9b-e978c1be77a7" />
+
 
 ### Falco
 Falco runs as a DaemonSet using the modern eBPF probe and outputs JSON so Splunk can parse the fields cleanly.
 
-<!-- SCREENSHOT 3 -->
+<img width="715" height="54" alt="Screenshot 2026-12-25 at 1 51 15 PM" src="https://github.com/user-attachments/assets/c7fbfc9a-799f-49b7-a4be-48b7e094ca4e" />
 
 ### Fluent Bit → Splunk HEC
 Fluent Bit tails the audit log and Falco output and ships both to Splunk's HEC endpoint, tagging them into index `k8s` with the appropriate sourcetypes.
 
-<!-- SCREENSHOT 4 -->
+<img width="867" height="772" alt="Screenshot 2026-12-25 at 1 51 57 PM" src="https://github.com/user-attachments/assets/953be667-3e41-4fce-bc73-cf0e0d7b8b2d" />
+
 
 ### Splunk receiving data
 Both sourcetypes land in Splunk and are searchable.
 
-<!-- SCREENSHOT 5 -->
+<img width="1343" height="726" alt="Screenshot 2026-12-25 at 1 57 31 PM" src="https://github.com/user-attachments/assets/4c3d3b9b-4b6c-4926-aeca-b219a9bf6de1" />
+
 
 ---
 
@@ -95,7 +99,8 @@ requestURI: /api/v1/namespaces/default/pods/attacker/exec?command=cat&command=%2
 userAgent: kubectl/v1.37.3
 ```
 
-<!-- SCREENSHOT 6 -->
+<img width="1352" height="701" alt="Screenshot 2026-12-25 at 1 59 43 PM" src="https://github.com/user-attachments/assets/3bbb2bc0-cba4-47d8-819e-d6335845dc2a" />
+
 
 **2. Falco (`k8s:container`)** fired its **"Read sensitive file untrusted"** rule at the syscall layer:
 ```
@@ -105,7 +110,8 @@ k8s_pod_name=attacker k8s_ns_name=default
 rule: Read sensitive file untrusted
 ```
 
-<!-- SCREENSHOT 7 -->
+<img width="1352" height="699" alt="Screenshot 2026-12-25 at 2 01 22 PM" src="https://github.com/user-attachments/assets/17168df4-3c6f-4bcc-9ad9-8127a46e18e7" />
+
 
 ---
 
