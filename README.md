@@ -46,7 +46,9 @@ From there I set myself on a path utilizing audit logs from Kubernetes and Falco
 **Splunk Enterprise:** Receives the logs through the HTTP Event Collector (HEC) and stores them in the `k8s` index under two sourcetypes, `k8s:audit` and `k8s:container`.
 
 
-<img width="1352" height="73" alt="Screenshot 2026-12-25 at 1 48 21 PM" src="https://github.com/user-attachments/assets/4ef435c7-4c7e-44f7-9a54-2403d6366900" /><img width="790" height="362" alt="Screenshot 2026-12-25 at 1 49 13 PM" src="https://github.com/user-attachments/assets/32b537e1-bbf5-4f02-a2e4-10316a8ad113" />
+<img width="1352" height="73" alt="Screenshot 2026-12-25 at 1 48 21 PM" src="https://github.com/user-attachments/assets/4ef435c7-4c7e-44f7-9a54-2403d6366900" />
+
+<img width="790" height="362" alt="Screenshot 2026-12-25 at 1 49 13 PM" src="https://github.com/user-attachments/assets/32b537e1-bbf5-4f02-a2e4-10316a8ad113" />
 
 
 ---
@@ -106,7 +108,6 @@ kubectl exec attacker -- cat /etc/shadow
 
 **Kubernetes audit log (`k8s:audit`):** Recorded the API call. The event shows the `pods/exec` request with `cat /etc/shadow` in the `requestURI` and `kubectl` as the `userAgent`.
 
-**Falco (`k8s:container`):** Recorded the file read. The "Read sensitive file untrusted" rule fired and identified the `cat` process opening `/etc/shadow` inside the attacker pod.
 
 
 <img width="1352" height="701" alt="Screenshot 2026-12-25 at 1 59 43 PM" src="https://github.com/user-attachments/assets/3bbb2bc0-cba4-47d8-819e-d6335845dc2a" />
@@ -124,14 +125,13 @@ kubectl exec attacker -- cat /etc/shadow
 
 The correlation search is the core of this project. It matches each source on its own signature, the exec call in the audit log and the sensitive file read in Falco, and then correlates the two. A result means that both layers independently recorded the same attack.
 
-This answered my original question. The attack was visible, and I could confirm it from two separate sources. I saved the search in Splunk as a reusable detection.
+This answered my original question. The attack was visible, and I could confirm it from two separate sources. 
 
 
 <img width="1352" height="683" alt="Screenshot 2026-12-25 at 2 02 36 PM" src="https://github.com/user-attachments/assets/47533848-0f95-4eab-affa-6d05a8be9664" />
 
 
-This correlation is saved in Splunk as a reusable detection.
-
+I saved the search in Splunk as a reusable detection.
 <img width="1351" height="683" alt="Screenshot 2026-12-25 at 2 04 50 PM" src="https://github.com/user-attachments/assets/e015ab62-ed95-4d09-a28e-a1ee81d32237" />
 
 ---
@@ -159,10 +159,10 @@ I have mapped out future Kubernetes attack patterns that I would be interested i
 ```
 k8s-threat-detection-lab/
 ├── README.md
-├── configs/
-│   ├── audit-policy.yaml
-│   ├── kind-config.yaml
-│   └── fluent-bit-values.yaml   # HEC token redacted
+└── configs/
+    ├── audit-policy.yaml
+    ├── kind-config.yaml
+    └── fluent-bit-values.yaml   # HEC token redacted
 
 ```
 
