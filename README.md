@@ -37,16 +37,15 @@ From there I set myself on a path utilizing audit logs from Kubernetes and Falco
 **Components**
 **kind:** Runs the Kubernetes cluster locally. This lab uses two nodes, one control plane and one worker.
 
-**Kubernetes API audit logging:** Records every request made to the cluster, including who made it and when. This includes `pods/exec`, the request type most relevant to this attack.
+<img width="1352" height="73" alt="Screenshot 2026-12-25 at 1 48 21 PM" src="https://github.com/user-attachments/assets/4ef435c7-4c7e-44f7-9a54-2403d6366900" />
+
+*Kubernetes API audit logging:** Records every request made to the cluster, including who made it and when. This includes `pods/exec`, the request type most relevant to this attack.
 
 **Falco** (`modern_ebpf`, JSON output): Monitors syscalls and triggers a rule when it sees suspicious behavior, such as a process reading a sensitive file.
 
 **Fluent Bit:** Forwards the audit log and the Falco alerts to Splunk.
 
 **Splunk Enterprise:** Receives the logs through the HTTP Event Collector (HEC) and stores them in the `k8s` index under two sourcetypes, `k8s:audit` and `k8s:container`.
-
-
-<img width="1352" height="73" alt="Screenshot 2026-12-25 at 1 48 21 PM" src="https://github.com/user-attachments/assets/4ef435c7-4c7e-44f7-9a54-2403d6366900" />
 
 <img width="790" height="362" alt="Screenshot 2026-12-25 at 1 49 13 PM" src="https://github.com/user-attachments/assets/32b537e1-bbf5-4f02-a2e4-10316a8ad113" />
 
