@@ -127,11 +127,12 @@ index=k8s (sourcetype=k8s:audit "exec") OR (sourcetype=k8s:container "Read sensi
 
 A result means the same attack was independently confirmed by two layers of telemetry — a high-confidence detection.
 
-<!-- SCREENSHOT 8 -->
+<img width="1352" height="683" alt="Screenshot 2026-12-25 at 2 02 36 PM" src="https://github.com/user-attachments/assets/47533848-0f95-4eab-affa-6d05a8be9664" />
+
 
 This correlation is saved in Splunk as a reusable detection.
 
-<!-- SCREENSHOT 9 -->
+<img width="1351" height="683" alt="Screenshot 2026-12-25 at 2 04 50 PM" src="https://github.com/user-attachments/assets/e015ab62-ed95-4d09-a28e-a1ee81d32237" />
 
 ---
 
